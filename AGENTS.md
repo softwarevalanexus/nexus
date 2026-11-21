@@ -1,0 +1,2 @@
+- AI business answers run in `src/lib/business-ai.functions.ts` behind `requireSupabaseAuth`, reading live tables as the signed-in user (RLS) before calling the AI Gateway Responses API — keeps answers grounded and permission-scoped.
+- Per-user UI preferences (sidebar collapsed/expanded groups) use `usePersistentState`, keyed by user id in localStorage — survives sessions without a DB round-trip.

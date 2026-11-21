@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { usePersistentState } from "@/hooks/usePersistentState";
 import {
   Bell, Bot, ChevronDown, ChevronLeft, ChevronRight, CheckCheck, Command as CommandIcon,
   LogOut, KeySquare, Plus, Search, Settings, User as UserIcon,
@@ -25,13 +26,14 @@ export function MarketplaceManagerSidebar({
   active: SectionId;
   onChange: (id: SectionId) => void;
 }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = usePersistentState("mm-sidebar-collapsed", false);
   const [query, setQuery] = useState("");
   const [cmdOpen, setCmdOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() =>
+  const [openGroups, setOpenGroups] = usePersistentState<Record<string, boolean>>(
+    "mm-sidebar-groups",
     Object.fromEntries(SECTION_GROUPS.map((g) => [g.id, true])),
   );
   const [notifs, setNotifs] = useState<NotifItem[]>(INITIAL_NOTIFS);

@@ -16,6 +16,8 @@ import { MarketplaceManagerModule } from "@/components/marketplace-manager/Marke
 import { GenericManagerModule } from "@/components/managers/GenericManagerModule";
 import { LiveManagerModule } from "@/components/managers/live/LiveManagerModule";
 import { LIVE_MANAGERS } from "@/components/managers/live/liveConfig";
+import { AskInsightsPanel } from "@/components/insights/AskInsightsPanel";
+import { usePersistentState } from "@/hooks/usePersistentState";
 import { MANAGER_CONFIGS } from "@/components/managers/managerConfigs";
 
 type CommandSearch = { m?: string; s?: string; t?: string };
@@ -148,7 +150,7 @@ const BANNER_SLIDES = [
 /* --------------------------- Main component ----------------------------- */
 
 function CommandCenter() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = usePersistentState("boss-sidebar-collapsed", false);
   const navigate = useNavigate({ from: "/" });
   const { m, s } = Route.useSearch();
 
@@ -199,6 +201,7 @@ function CommandCenter() {
                   {isHome ? (
                     <>
                       <HeroBanner />
+                      <AskInsightsPanel />
                       <ManagerGrid onOpen={openManager} />
                       <HomeSections />
                     </>
@@ -211,11 +214,14 @@ function CommandCenter() {
                         ? <BlackBoxWorkspace />
                         : LIVE_MANAGERS[activeManager]
                           ? (
-                            <LiveManagerModule
-                              managerId={activeManager}
-                              sectionId={activeSection}
-                              onSectionChange={openSection}
-                            />
+                            <>
+                              <LiveManagerModule
+                                managerId={activeManager}
+                                sectionId={activeSection}
+                                onSectionChange={openSection}
+                              />
+                              <AskInsightsPanel defaultScope={activeManager as "reseller" | "franchise"} />
+                            </>
                           )
                         : cfg
                           ? (
