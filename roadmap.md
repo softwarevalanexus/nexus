@@ -6,3 +6,4 @@
 - [x] Verify affected navigation, route refresh behavior, and preview health.
 - [x] Add an in-app AI business-question feature: founders/managers ask a question, it grounds on live reseller/franchise records and answers with next steps via Lovable AI Gateway.
 - [x] Persist each user's sidebar collapsed state and expanded sections across sessions (per-user, survives reload).
+- [ ] Extend Ask Vala source discovery to every verified live manager table, preserving per-user RLS and excluding sample-only module data.
